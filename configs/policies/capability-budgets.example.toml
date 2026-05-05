@@ -1,0 +1,24 @@
+[budgets]
+max_read_actions = 10
+max_write_actions = 2
+max_parallel_tools = 4
+max_evidence_items = 25
+
+[soft_limits]
+evidence_summary_chars = 500
+plan_summary_chars = 1200
+audit_summary_chars = 1200
+
+# Per-risk-level write action limits (override the global max_write_actions
+# for stricter enforcement at elevated risk levels).
+[risk_limits]
+low = 10
+medium = 5
+high = 2
+critical = 1
+
+# Per-capability rate limits: map capability name -> max uses per workflow run.
+# Omit a capability to leave it unlimited within the global budget.
+[capability_rate_limits]
+# "github.pull_request.create" = 1
+# "issue.comment.write" = 3

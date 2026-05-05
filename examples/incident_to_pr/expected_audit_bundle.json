@@ -1,0 +1,244 @@
+{
+  "approval": {
+    "approver": "expected-bundle",
+    "decided_at": "2026-03-21T10:39:29.451900Z",
+    "rationale": "Approved through scaffold execution path.",
+    "status": "approved"
+  },
+  "audit_id": "audit-workflow-incident-to-pr",
+  "audit_path": "artifacts/audits/workflow-incident-to-pr.json",
+  "created_at": "2026-03-21T10:39:29.452019Z",
+  "evidence": [
+    {
+      "collected_at": "2026-03-21T10:39:29.451717Z",
+      "detail": "Collect deployment evidence and stage the minimal pull request needed for remediation.",
+      "kind": "request-summary",
+      "source": "intake.synthetic",
+      "summary": "Investigate failed deploy and stage a safe PR",
+      "tags": [
+        "request",
+        "medium"
+      ]
+    },
+    {
+      "collected_at": "2026-03-21T10:39:29.451757Z",
+      "detail": "This scaffold does not contact GitHub yet; it normalizes the shape only.",
+      "kind": "repository-context",
+      "source": "github.read.adapter",
+      "summary": "Repository evidence prepared for github.read",
+      "tags": [
+        "github.read",
+        "github",
+        "ci",
+        "kubernetes"
+      ]
+    },
+    {
+      "collected_at": "2026-03-21T10:39:29.451764Z",
+      "detail": "This scaffold does not contact GitHub yet; it normalizes the shape only.",
+      "kind": "repository-context",
+      "source": "github.read.adapter",
+      "summary": "Repository evidence prepared for ci.read",
+      "tags": [
+        "ci.read",
+        "github",
+        "ci",
+        "kubernetes"
+      ]
+    },
+    {
+      "collected_at": "2026-03-21T10:39:29.451768Z",
+      "detail": "This scaffold does not contact GitHub yet; it normalizes the shape only.",
+      "kind": "repository-context",
+      "source": "github.read.adapter",
+      "summary": "Repository evidence prepared for docs.read",
+      "tags": [
+        "docs.read",
+        "github",
+        "ci",
+        "kubernetes"
+      ]
+    }
+  ],
+  "execution_receipts": [
+    {
+      "action_id": "action-incident-to-pr-read-1-github-read",
+      "created_at": "2026-03-21T10:39:29.451933Z",
+      "dry_run": true,
+      "message": "Read evidence was collected during planning.",
+      "metadata": {},
+      "mode": "read",
+      "receipt_id": "receipt-action-incident-to-pr-read-1-github-read-read",
+      "status": "already_collected",
+      "tool": "read.synthetic"
+    },
+    {
+      "action_id": "action-incident-to-pr-read-2-ci-read",
+      "created_at": "2026-03-21T10:39:29.451941Z",
+      "dry_run": true,
+      "message": "Read evidence was collected during planning.",
+      "metadata": {},
+      "mode": "read",
+      "receipt_id": "receipt-action-incident-to-pr-read-2-ci-read-read",
+      "status": "already_collected",
+      "tool": "read.synthetic"
+    },
+    {
+      "action_id": "action-incident-to-pr-read-3-docs-read",
+      "created_at": "2026-03-21T10:39:29.451947Z",
+      "dry_run": true,
+      "message": "Read evidence was collected during planning.",
+      "metadata": {},
+      "mode": "read",
+      "receipt_id": "receipt-action-incident-to-pr-read-3-docs-read-read",
+      "status": "already_collected",
+      "tool": "read.synthetic"
+    },
+    {
+      "action_id": "action-incident-to-pr-write-1-github-pull-request-create",
+      "created_at": "2026-03-21T10:39:29.451964Z",
+      "dry_run": true,
+      "message": "Draft PR staged for review",
+      "metadata": {
+        "capability": "github.pull_request.create",
+        "request_id": "incident-to-pr"
+      },
+      "mode": "write",
+      "receipt_id": "receipt-action-incident-to-pr-write-1-github-pull-request-create-pr",
+      "status": "dry_run_completed",
+      "tool": "github.write.pr.adapter"
+    }
+  ],
+  "plan": {
+    "actions": [
+      {
+        "action_id": "action-incident-to-pr-read-1-github-read",
+        "capability": "github.read",
+        "description": "Read-only evidence gathering for github.read",
+        "dry_run_supported": true,
+        "expected_receipt_type": "generic",
+        "mode": "read",
+        "requires_approval": false,
+        "title": "Collect evidence via github.read",
+        "tool": "github.read"
+      },
+      {
+        "action_id": "action-incident-to-pr-read-2-ci-read",
+        "capability": "ci.read",
+        "description": "Read-only evidence gathering for ci.read",
+        "dry_run_supported": true,
+        "expected_receipt_type": "generic",
+        "mode": "read",
+        "requires_approval": false,
+        "title": "Collect evidence via ci.read",
+        "tool": "ci.read"
+      },
+      {
+        "action_id": "action-incident-to-pr-read-3-docs-read",
+        "capability": "docs.read",
+        "description": "Read-only evidence gathering for docs.read",
+        "dry_run_supported": true,
+        "expected_receipt_type": "generic",
+        "mode": "read",
+        "requires_approval": false,
+        "title": "Collect evidence via docs.read",
+        "tool": "docs.read"
+      },
+      {
+        "action_id": "action-incident-to-pr-write-1-github-pull-request-create",
+        "capability": "github.pull_request.create",
+        "description": "Prepare a dry-run or real execution step for github.pull_request.create",
+        "dry_run_supported": true,
+        "expected_receipt_type": "write-receipt",
+        "mode": "write",
+        "requires_approval": true,
+        "title": "Stage mutation via github.pull_request.create",
+        "tool": "github.pull_request.create"
+      }
+    ],
+    "approval_required": true,
+    "plan_id": "plan-incident-to-pr",
+    "postconditions": [
+      {
+        "description": "A draft pull request receipt exists.",
+        "id": "draft-pr-receipt",
+        "required": true,
+        "verifier": "receipt"
+      },
+      {
+        "description": "An audit bundle is written for the workflow.",
+        "id": "audit-bundle-generated",
+        "required": true,
+        "verifier": "receipt"
+      }
+    ],
+    "required_capabilities": [
+      "github.read",
+      "ci.read",
+      "docs.read",
+      "github.pull_request.create"
+    ],
+    "risk_level": "medium",
+    "rollback_strategy": "If a write fails validation, stop and revert to advisory mode.",
+    "summary": "Plan generated from 4 evidence items with 4 actions."
+  },
+  "postcondition_results": [
+    {
+      "description": "A draft pull request receipt exists.",
+      "detail": "Postcondition satisfied by scaffold verifier.",
+      "postcondition_id": "draft-pr-receipt",
+      "status": "passed",
+      "verifier": "receipt"
+    },
+    {
+      "description": "An audit bundle is written for the workflow.",
+      "detail": "Audit bundle is created after successful execution flow.",
+      "postcondition_id": "audit-bundle-generated",
+      "status": "passed",
+      "verifier": "receipt"
+    }
+  ],
+  "request": {
+    "dry_run": true,
+    "metadata": {},
+    "objective": "Collect deployment evidence and stage the minimal pull request needed for remediation.",
+    "postconditions": [
+      {
+        "description": "A draft pull request receipt exists.",
+        "id": "draft-pr-receipt",
+        "required": true,
+        "verifier": "receipt"
+      },
+      {
+        "description": "An audit bundle is written for the workflow.",
+        "id": "audit-bundle-generated",
+        "required": true,
+        "verifier": "receipt"
+      }
+    ],
+    "request_id": "incident-to-pr",
+    "requested_read_capabilities": [
+      "github.read",
+      "ci.read",
+      "docs.read"
+    ],
+    "requested_write_capabilities": [
+      "github.pull_request.create"
+    ],
+    "requester": "platform-operator",
+    "risk_level": "medium",
+    "summary": "Use read-only evidence first, then prepare a draft PR.",
+    "target_systems": [
+      "github",
+      "ci",
+      "kubernetes"
+    ],
+    "title": "Investigate failed deploy and stage a safe PR"
+  },
+  "status": "verified",
+  "summary": "Workflow workflow-incident-to-pr finished with 4 receipts and 2 postcondition results.",
+  "workflow_id": "workflow-incident-to-pr",
+  "correlation_id": null,
+  "metadata": {},
+  "completed_at": null
+}

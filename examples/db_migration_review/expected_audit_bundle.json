@@ -1,0 +1,191 @@
+{
+  "approval": {
+    "approver": null,
+    "decided_at": "2026-03-21T10:39:29.454095Z",
+    "rationale": "approval not required by current policy",
+    "status": "not_required"
+  },
+  "audit_id": "audit-workflow-db-migration-review",
+  "audit_path": "artifacts/audits/workflow-db-migration-review.json",
+  "created_at": "2026-03-21T10:39:29.454143Z",
+  "evidence": [
+    {
+      "collected_at": "2026-03-21T10:39:29.454041Z",
+      "detail": "Collect migration and incident evidence and produce a typed plan without executing writes.",
+      "kind": "request-summary",
+      "source": "intake.synthetic",
+      "summary": "Review DB migration in advisory mode",
+      "tags": [
+        "request",
+        "high"
+      ]
+    },
+    {
+      "collected_at": "2026-03-21T10:39:29.454047Z",
+      "detail": "This scaffold does not contact GitHub yet; it normalizes the shape only.",
+      "kind": "repository-context",
+      "source": "github.read.adapter",
+      "summary": "Repository evidence prepared for docs.read",
+      "tags": [
+        "docs.read",
+        "docs",
+        "jira",
+        "datadog"
+      ]
+    },
+    {
+      "collected_at": "2026-03-21T10:39:29.454052Z",
+      "detail": "Tickets and linked incidents would be normalized here.",
+      "kind": "ticket-context",
+      "source": "jira.read.adapter",
+      "summary": "Issue-tracker evidence prepared for Review DB migration in advisory mode",
+      "tags": [
+        "jira.read"
+      ]
+    },
+    {
+      "collected_at": "2026-03-21T10:39:29.454057Z",
+      "detail": "Target systems: docs, jira, datadog",
+      "kind": "telemetry-context",
+      "source": "datadog.read.adapter",
+      "summary": "Telemetry evidence placeholder collected",
+      "tags": [
+        "datadog.read"
+      ]
+    }
+  ],
+  "execution_receipts": [
+    {
+      "action_id": "action-db-migration-review-read-1-docs-read",
+      "created_at": "2026-03-21T10:39:29.454113Z",
+      "dry_run": true,
+      "message": "Read evidence was collected during planning.",
+      "metadata": {},
+      "mode": "read",
+      "receipt_id": "receipt-action-db-migration-review-read-1-docs-read-read",
+      "status": "already_collected",
+      "tool": "read.synthetic"
+    },
+    {
+      "action_id": "action-db-migration-review-read-2-jira-read",
+      "created_at": "2026-03-21T10:39:29.454119Z",
+      "dry_run": true,
+      "message": "Read evidence was collected during planning.",
+      "metadata": {},
+      "mode": "read",
+      "receipt_id": "receipt-action-db-migration-review-read-2-jira-read-read",
+      "status": "already_collected",
+      "tool": "read.synthetic"
+    },
+    {
+      "action_id": "action-db-migration-review-read-3-datadog-read",
+      "created_at": "2026-03-21T10:39:29.454123Z",
+      "dry_run": true,
+      "message": "Read evidence was collected during planning.",
+      "metadata": {},
+      "mode": "read",
+      "receipt_id": "receipt-action-db-migration-review-read-3-datadog-read-read",
+      "status": "already_collected",
+      "tool": "read.synthetic"
+    }
+  ],
+  "plan": {
+    "actions": [
+      {
+        "action_id": "action-db-migration-review-read-1-docs-read",
+        "capability": "docs.read",
+        "description": "Read-only evidence gathering for docs.read",
+        "dry_run_supported": true,
+        "expected_receipt_type": "generic",
+        "mode": "read",
+        "requires_approval": false,
+        "title": "Collect evidence via docs.read",
+        "tool": "docs.read"
+      },
+      {
+        "action_id": "action-db-migration-review-read-2-jira-read",
+        "capability": "jira.read",
+        "description": "Read-only evidence gathering for jira.read",
+        "dry_run_supported": true,
+        "expected_receipt_type": "generic",
+        "mode": "read",
+        "requires_approval": false,
+        "title": "Collect evidence via jira.read",
+        "tool": "jira.read"
+      },
+      {
+        "action_id": "action-db-migration-review-read-3-datadog-read",
+        "capability": "datadog.read",
+        "description": "Read-only evidence gathering for datadog.read",
+        "dry_run_supported": true,
+        "expected_receipt_type": "generic",
+        "mode": "read",
+        "requires_approval": false,
+        "title": "Collect evidence via datadog.read",
+        "tool": "datadog.read"
+      }
+    ],
+    "approval_required": false,
+    "plan_id": "plan-db-migration-review",
+    "postconditions": [
+      {
+        "description": "An audit bundle is written for the workflow.",
+        "id": "audit-bundle-generated",
+        "required": true,
+        "verifier": "receipt"
+      }
+    ],
+    "required_capabilities": [
+      "docs.read",
+      "jira.read",
+      "datadog.read"
+    ],
+    "risk_level": "high",
+    "rollback_strategy": "If a write fails validation, stop and revert to advisory mode.",
+    "summary": "Plan generated from 4 evidence items with 3 actions."
+  },
+  "postcondition_results": [
+    {
+      "description": "An audit bundle is written for the workflow.",
+      "detail": "Audit bundle is created after successful execution flow.",
+      "postcondition_id": "audit-bundle-generated",
+      "status": "passed",
+      "verifier": "receipt"
+    }
+  ],
+  "request": {
+    "dry_run": true,
+    "metadata": {},
+    "objective": "Collect migration and incident evidence and produce a typed plan without executing writes.",
+    "postconditions": [
+      {
+        "description": "An audit bundle is written for the workflow.",
+        "id": "audit-bundle-generated",
+        "required": true,
+        "verifier": "receipt"
+      }
+    ],
+    "request_id": "db-migration-review",
+    "requested_read_capabilities": [
+      "docs.read",
+      "jira.read",
+      "datadog.read"
+    ],
+    "requested_write_capabilities": [],
+    "requester": "database-operator",
+    "risk_level": "high",
+    "summary": "This stays advisory-only in the scaffold.",
+    "target_systems": [
+      "docs",
+      "jira",
+      "datadog"
+    ],
+    "title": "Review DB migration in advisory mode"
+  },
+  "status": "verified",
+  "summary": "Workflow workflow-db-migration-review finished with 3 receipts and 1 postcondition results.",
+  "workflow_id": "workflow-db-migration-review",
+  "correlation_id": null,
+  "metadata": {},
+  "completed_at": null
+}

@@ -1,0 +1,28 @@
+{
+  "request_id": "db-migration-review",
+  "title": "Review DB migration in advisory mode",
+  "objective": "Collect migration and incident evidence and produce a typed plan without executing writes.",
+  "summary": "This stays advisory-only in the scaffold.",
+  "target_systems": [
+    "docs",
+    "jira",
+    "datadog"
+  ],
+  "requested_read_capabilities": [
+    "docs.read",
+    "jira.read",
+    "datadog.read"
+  ],
+  "requested_write_capabilities": [],
+  "risk_level": "high",
+  "requester": "database-operator",
+  "dry_run": true,
+  "postconditions": [
+    {
+      "id": "audit-bundle-generated",
+      "description": "An audit bundle is written for the workflow.",
+      "required": true,
+      "verifier": "receipt"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "request_id": "fixture-high-risk",
+  "title": "High-risk database schema change requiring approval",
+  "objective": "Drop and recreate the payments table with a new schema in production.",
+  "summary": "Destructive migration: requires explicit operator approval before any write proceeds.",
+  "target_systems": [
+    "postgres",
+    "datadog"
+  ],
+  "requested_read_capabilities": [
+    "docs.read",
+    "datadog.read"
+  ],
+  "requested_write_capabilities": [
+    "db.schema.write",
+    "db.migration.execute"
+  ],
+  "risk_level": "high",
+  "requester": "database-operator",
+  "dry_run": true,
+  "postconditions": [
+    {
+      "id": "migration-receipt",
+      "description": "A migration execution receipt exists.",
+      "required": true,
+      "verifier": "receipt"
+    },
+    {
+      "id": "audit-bundle-generated",
+      "description": "An audit bundle is written for the workflow.",
+      "required": true,
+      "verifier": "receipt"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff-check
+        entry: uv run ruff check .
+        language: system
+        pass_filenames: false
+      - id: ruff-format-check
+        name: ruff-format-check
+        entry: uv run ruff format --check .
+        language: system
+        pass_filenames: false
+      - id: mypy
+        name: mypy
+        entry: uv run mypy src tests
+        language: system
+        pass_filenames: false
+      - id: pytest
+        name: pytest
+        entry: uv run pytest -q
+        language: system
+        pass_filenames: false
+      - id: repo-governance
+        name: repo-governance
+        entry: uv run python tools/quality/check_required_meta.py
+        language: system
+        pass_filenames: false
+      - id: loc-limits
+        name: loc-limits
+        entry: uv run python tools/quality/check_loc_limits.py
+        language: system
+        pass_filenames: false
+      - id: secret-scan
+        name: secret-scan
+        entry: uv run python tools/security/scan_secrets.py
+        language: system
+        pass_filenames: false

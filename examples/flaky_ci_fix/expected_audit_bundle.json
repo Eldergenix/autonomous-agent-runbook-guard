@@ -1,0 +1,185 @@
+{
+  "approval": {
+    "approver": "expected-bundle",
+    "decided_at": "2026-03-21T10:39:29.453344Z",
+    "rationale": "Approved through scaffold execution path.",
+    "status": "approved"
+  },
+  "audit_id": "audit-workflow-flaky-ci-fix",
+  "audit_path": "artifacts/audits/workflow-flaky-ci-fix.json",
+  "created_at": "2026-03-21T10:39:29.453402Z",
+  "evidence": [
+    {
+      "collected_at": "2026-03-21T10:39:29.453271Z",
+      "detail": "Gather evidence from CI and stage the smallest safe change proposal.",
+      "kind": "request-summary",
+      "source": "intake.synthetic",
+      "summary": "Triage flaky CI and propose a safe fix",
+      "tags": [
+        "request",
+        "medium"
+      ]
+    },
+    {
+      "collected_at": "2026-03-21T10:39:29.453279Z",
+      "detail": "This scaffold does not contact GitHub yet; it normalizes the shape only.",
+      "kind": "repository-context",
+      "source": "github.read.adapter",
+      "summary": "Repository evidence prepared for github.read",
+      "tags": [
+        "github.read",
+        "github",
+        "ci"
+      ]
+    },
+    {
+      "collected_at": "2026-03-21T10:39:29.453282Z",
+      "detail": "This scaffold does not contact GitHub yet; it normalizes the shape only.",
+      "kind": "repository-context",
+      "source": "github.read.adapter",
+      "summary": "Repository evidence prepared for ci.read",
+      "tags": [
+        "ci.read",
+        "github",
+        "ci"
+      ]
+    }
+  ],
+  "execution_receipts": [
+    {
+      "action_id": "action-flaky-ci-fix-read-1-github-read",
+      "created_at": "2026-03-21T10:39:29.453358Z",
+      "dry_run": true,
+      "message": "Read evidence was collected during planning.",
+      "metadata": {},
+      "mode": "read",
+      "receipt_id": "receipt-action-flaky-ci-fix-read-1-github-read-read",
+      "status": "already_collected",
+      "tool": "read.synthetic"
+    },
+    {
+      "action_id": "action-flaky-ci-fix-read-2-ci-read",
+      "created_at": "2026-03-21T10:39:29.453364Z",
+      "dry_run": true,
+      "message": "Read evidence was collected during planning.",
+      "metadata": {},
+      "mode": "read",
+      "receipt_id": "receipt-action-flaky-ci-fix-read-2-ci-read-read",
+      "status": "already_collected",
+      "tool": "read.synthetic"
+    },
+    {
+      "action_id": "action-flaky-ci-fix-write-1-issue-comment-write",
+      "created_at": "2026-03-21T10:39:29.453374Z",
+      "dry_run": true,
+      "message": "Comment staged for approval",
+      "metadata": {
+        "capability": "issue.comment.write",
+        "request_id": "flaky-ci-fix"
+      },
+      "mode": "write",
+      "receipt_id": "receipt-action-flaky-ci-fix-write-1-issue-comment-write-comment",
+      "status": "dry_run_completed",
+      "tool": "issue.write.comment.adapter"
+    }
+  ],
+  "plan": {
+    "actions": [
+      {
+        "action_id": "action-flaky-ci-fix-read-1-github-read",
+        "capability": "github.read",
+        "description": "Read-only evidence gathering for github.read",
+        "dry_run_supported": true,
+        "expected_receipt_type": "generic",
+        "mode": "read",
+        "requires_approval": false,
+        "title": "Collect evidence via github.read",
+        "tool": "github.read"
+      },
+      {
+        "action_id": "action-flaky-ci-fix-read-2-ci-read",
+        "capability": "ci.read",
+        "description": "Read-only evidence gathering for ci.read",
+        "dry_run_supported": true,
+        "expected_receipt_type": "generic",
+        "mode": "read",
+        "requires_approval": false,
+        "title": "Collect evidence via ci.read",
+        "tool": "ci.read"
+      },
+      {
+        "action_id": "action-flaky-ci-fix-write-1-issue-comment-write",
+        "capability": "issue.comment.write",
+        "description": "Prepare a dry-run or real execution step for issue.comment.write",
+        "dry_run_supported": true,
+        "expected_receipt_type": "write-receipt",
+        "mode": "write",
+        "requires_approval": true,
+        "title": "Stage mutation via issue.comment.write",
+        "tool": "issue.comment.write"
+      }
+    ],
+    "approval_required": true,
+    "plan_id": "plan-flaky-ci-fix",
+    "postconditions": [
+      {
+        "description": "An issue comment receipt exists.",
+        "id": "comment-receipt",
+        "required": true,
+        "verifier": "receipt"
+      }
+    ],
+    "required_capabilities": [
+      "github.read",
+      "ci.read",
+      "issue.comment.write"
+    ],
+    "risk_level": "medium",
+    "rollback_strategy": "If a write fails validation, stop and revert to advisory mode.",
+    "summary": "Plan generated from 3 evidence items with 3 actions."
+  },
+  "postcondition_results": [
+    {
+      "description": "An issue comment receipt exists.",
+      "detail": "Postcondition satisfied by scaffold verifier.",
+      "postcondition_id": "comment-receipt",
+      "status": "passed",
+      "verifier": "receipt"
+    }
+  ],
+  "request": {
+    "dry_run": true,
+    "metadata": {},
+    "objective": "Gather evidence from CI and stage the smallest safe change proposal.",
+    "postconditions": [
+      {
+        "description": "An issue comment receipt exists.",
+        "id": "comment-receipt",
+        "required": true,
+        "verifier": "receipt"
+      }
+    ],
+    "request_id": "flaky-ci-fix",
+    "requested_read_capabilities": [
+      "github.read",
+      "ci.read"
+    ],
+    "requested_write_capabilities": [
+      "issue.comment.write"
+    ],
+    "requester": "release-engineer",
+    "risk_level": "medium",
+    "summary": "No direct production mutations; create advisory artifacts and staged write receipts.",
+    "target_systems": [
+      "github",
+      "ci"
+    ],
+    "title": "Triage flaky CI and propose a safe fix"
+  },
+  "status": "verified",
+  "summary": "Workflow workflow-flaky-ci-fix finished with 3 receipts and 1 postcondition results.",
+  "workflow_id": "workflow-flaky-ci-fix",
+  "correlation_id": null,
+  "metadata": {},
+  "completed_at": null
+}

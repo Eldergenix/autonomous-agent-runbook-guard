@@ -1,0 +1,17 @@
+[governance]
+# Public distribution excludes internal governance markdown.
+required_files = []
+exclude_dirs = [
+  ".git",
+  ".codex",
+  ".venv",
+  "__pycache__",
+  ".pytest_cache",
+  ".ruff_cache",
+  ".mypy_cache",
+  ".nox",
+  ".tox",
+  "dist",
+  "build",
+  "artifacts"
+]

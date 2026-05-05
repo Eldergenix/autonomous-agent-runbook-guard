@@ -1,0 +1,9 @@
+[approvals]
+medium_risk_requires = "operator"
+high_risk_requires = "senior-operator"
+critical_risk_requires = "change-manager"
+
+[receipt_requirements]
+approver_identity_required = true
+rationale_required = true
+timestamp_required = true

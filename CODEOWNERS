@@ -1,0 +1,8 @@
+* @platform-team
+/.github/ @platform-team
+/src/runbook_guard/api/ @backend-team
+/src/runbook_guard/core/ @backend-team
+/src/runbook_guard/policies/ @security-team
+/src/runbook_guard/tools/write/ @security-team
+/infra/ @devops-team
+/docs/security/ @security-team

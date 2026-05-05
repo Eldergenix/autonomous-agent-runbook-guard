@@ -1,0 +1,28 @@
+{
+  "request_id": "flaky-ci-fix",
+  "title": "Triage flaky CI and propose a safe fix",
+  "objective": "Gather evidence from CI and stage the smallest safe change proposal.",
+  "summary": "No direct production mutations; create advisory artifacts and staged write receipts.",
+  "target_systems": [
+    "github",
+    "ci"
+  ],
+  "requested_read_capabilities": [
+    "github.read",
+    "ci.read"
+  ],
+  "requested_write_capabilities": [
+    "issue.comment.write"
+  ],
+  "risk_level": "medium",
+  "requester": "release-engineer",
+  "dry_run": true,
+  "postconditions": [
+    {
+      "id": "comment-receipt",
+      "description": "An issue comment receipt exists.",
+      "required": true,
+      "verifier": "receipt"
+    }
+  ]
+}

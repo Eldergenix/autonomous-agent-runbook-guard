@@ -1,0 +1,8 @@
+{
+  "request_id": "fixture-valid-minimal",
+  "title": "Minimal valid request fixture",
+  "objective": "Validate the RunbookRequest schema with the smallest possible payload.",
+  "risk_level": "low",
+  "requester": "test-harness",
+  "dry_run": true
+}

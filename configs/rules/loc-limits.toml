@@ -1,0 +1,44 @@
+[defaults]
+exclude_dirs = [
+  ".git",
+  ".venv",
+  "__pycache__",
+  ".pytest_cache",
+  ".ruff_cache",
+  ".mypy_cache",
+  ".nox",
+  ".tox",
+  "dist",
+  "build",
+  "artifacts"
+]
+
+[[rules]]
+pattern = "src/**/*.py"
+soft_limit = 275
+hard_limit = 350
+
+[[rules]]
+pattern = "tests/**/*.py"
+soft_limit = 350
+hard_limit = 450
+
+[[rules]]
+pattern = "tools/**/*.py"
+soft_limit = 275
+hard_limit = 350
+
+[[rules]]
+pattern = "**/*.md"
+soft_limit = 650
+hard_limit = 900
+
+[[rules]]
+pattern = "**/*.{yml,yaml,toml,json}"
+soft_limit = 250
+hard_limit = 400
+
+[[rules]]
+pattern = "**/*.sh"
+soft_limit = 175
+hard_limit = 250

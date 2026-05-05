@@ -1,0 +1,36 @@
+{
+  "request_id": "incident-to-pr",
+  "title": "Investigate failed deploy and stage a safe PR",
+  "objective": "Collect deployment evidence and stage the minimal pull request needed for remediation.",
+  "summary": "Use read-only evidence first, then prepare a draft PR.",
+  "target_systems": [
+    "github",
+    "ci",
+    "kubernetes"
+  ],
+  "requested_read_capabilities": [
+    "github.read",
+    "ci.read",
+    "docs.read"
+  ],
+  "requested_write_capabilities": [
+    "github.pull_request.create"
+  ],
+  "risk_level": "medium",
+  "requester": "platform-operator",
+  "dry_run": true,
+  "postconditions": [
+    {
+      "id": "draft-pr-receipt",
+      "description": "A draft pull request receipt exists.",
+      "required": true,
+      "verifier": "receipt"
+    },
+    {
+      "id": "audit-bundle-generated",
+      "description": "An audit bundle is written for the workflow.",
+      "required": true,
+      "verifier": "receipt"
+    }
+  ]
+}

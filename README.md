@@ -1,3 +1,5 @@
+![Runbook Guard banner](https://raw.githubusercontent.com/Eldergenix/Plato-Scientific-Research-Autonomous-Agent/main/plato-banner.png)
+
 # Runbook Guard
 
 Runbook Guard is an open-source safety layer for operational automation. It turns a

@@ -46,7 +46,7 @@ dev = [
 ]
 agent = [
   "langgraph>=1.1,<2.0",
-  "mcp>=1.9,<2.0",
+  "mcp>=1.9,<3.0",
   "fastmcp>=3.1,<4.0"
 ]
 observability = [
